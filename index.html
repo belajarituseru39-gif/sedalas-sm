@@ -215,7 +215,7 @@
                             <p>Portofolio Digital Implementasi Sekolah Model &bull; Kota Balikpapan, Kalimantan Timur</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-4">
+                    <div class="flex flex-wrap items-center gap-4">
                         <button onclick="navigateTo('beranda')" class="hover:text-blue-600 transition">Beranda</button>
                         <span>&bull;</span>
                         <button onclick="openVisitorModal()" class="hover:text-blue-600 transition">Statistik Pengunjung</button>
@@ -243,10 +243,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <a id="previewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition">
-                        <span>Buka di Tab Baru</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-                    </a>
+                    <button id="previewDownloadBtn" onclick="triggerDownloadFromPreview()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition">
+                        <i class="fa-solid fa-download text-[11px]"></i>
+                        <span>Unduh / Buka Dokumen</span>
+                    </button>
                     <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-slate-700 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950 dark:hover:text-rose-400 flex items-center justify-center transition">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
@@ -262,8 +262,92 @@
             </div>
             <!-- Modal Footer Notice -->
             <div class="px-5 py-2.5 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> Jika dokumen tidak tampil karena pembatasan izin Google Drive/YouTube, silakan klik tombol <strong>"Buka di Tab Baru"</strong> di kanan atas.</span>
+                <span><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> Untuk mengunduh atau membuka dokumen penuh, silakan klik tombol <strong>"Unduh / Buka Dokumen"</strong> di kanan atas dan isi identitas singkat Anda.</span>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: FORM REGISTRASI PENGUNDUH DOKUMEN (TERHUBUNG KE SPREADSHEET) -->
+    <div id="downloadGateModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl page-fade">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-md shrink-0">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                    </div>
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                            Buku Tamu Unduhan Portofolio
+                        </span>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">
+                            Identitas Pengunduh Dokumen
+                        </h3>
+                    </div>
+                </div>
+                <button onclick="closeDownloadGateModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-slate-500 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Selected Document Info Box -->
+            <div class="my-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <i id="downloadDocIcon" class="fa-solid fa-file-lines"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p id="downloadDocMenu" class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">Menu Portofolio</p>
+                    <p id="downloadDocTitle" class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">Nama Dokumen</p>
+                </div>
+            </div>
+
+            <!-- Form Input Pengunduh -->
+            <form id="downloadGateForm" onsubmit="submitDownloadGateForm(event)" class="space-y-4">
+                <div>
+                    <label for="downloaderName" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                        Nama Lengkap <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="downloaderName" type="text" required placeholder="Contoh: Budi Santoso, S.Pd."
+                            class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="downloaderSchool" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                        Asal Satuan Pendidikan / Instansi <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-school absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="downloaderSchool" type="text" required placeholder="Contoh: SDN 001 Balikpapan Tengah / Dinas Pendidikan"
+                            class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="downloadActionMode" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                        Metode Akses Dokumen
+                    </label>
+                    <select id="downloadActionMode" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-blue-600 focus:outline-none transition">
+                        <option value="direct">Unduh File Langsung (PDF / Dokumen) & Buka Tautan</option>
+                        <option value="view">Buka Dokumen Asli di Tab Baru (Google Drive / Docs)</option>
+                    </select>
+                </div>
+
+                <div id="downloadFormError" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs font-medium">
+                    Mohon lengkapi Nama Lengkap dan Asal Satuan Pendidikan terlebih dahulu.
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row items-center gap-2.5">
+                    <button type="button" onclick="closeDownloadGateModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">
+                        Batal
+                    </button>
+                    <button id="submitDownloadBtn" type="submit" class="w-full flex-1 py-2.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md transition">
+                        <i id="submitDownloadIcon" class="fa-solid fa-cloud-arrow-down"></i>
+                        <span id="submitDownloadText">Kirim Data & Unduh Dokumen</span>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -689,8 +773,39 @@
                 ]
             },
             {
-                id: 'inkuiri-kolaboratif',
+                id: 'praktik-pembelajaran-koding-ka',
                 number: '07',
+                title: 'Praktik Pembelajaran Koding & KA',
+                shortTitle: 'Koding & KA',
+                icon: 'fa-laptop-code',
+                color: 'cyan',
+                category: 'Inovasi Pedagogik & Komunitas',
+                description: 'Praktik Pembelajaran Koding dan Kecerdasan Artifisial (KA) di SDN 011 Balikpapan Tengah merupakan inovasi kurikulum masa depan yang dirancang untuk menumbuhkan kemampuan berpikir komputasional (computational thinking), literasi algoritma, pemecahan masalah sistematis, serta pemanfaatan teknologi kecerdasan artifisial secara etis dan kreatif sejak jenjang sekolah dasar. Melalui perencanaan pembelajaran yang terstruktur serta praktik langsung yang interaktif dan menyenangkan di kelas, peserta didik dilatih untuk tidak sekadar menjadi pengguna teknologi, melainkan menjadi kreator solusi digital yang bernalar kritis, adaptif, dan kolaboratif.',
+                highlights: [
+                    'Pengembangan Berpikir Komputasional (Computational Thinking) & Literasi Koding Dasar bagi Murid',
+                    'Pengenalan Konsep serta Pemanfaatan Kecerdasan Artifisial (KA) secara Etis, Kreatif, dan Kontekstual',
+                    'Penyusunan Perencanaan Pembelajaran & Dokumentasi Video Praktik Pembelajaran Koding dan KA'
+                ],
+                items: [
+                    {
+                        id: 'kka-1',
+                        title: 'Video Praktik Pembelajaran Koding & KA',
+                        subtitle: 'Dokumentasi Video Implementasi Pembelajaran Koding dan Kecerdasan Artifisial di Kelas',
+                        type: 'video',
+                        url: 'https://youtu.be/Lqm_3XXDMdY'
+                    },
+                    {
+                        id: 'kka-2',
+                        title: 'Perencanaan Pembelajaran Koding & KA',
+                        subtitle: 'Folder Dokumen Modul Ajar dan Perencanaan Pembelajaran Koding & Kecerdasan Artifisial',
+                        type: 'folder',
+                        url: 'https://drive.google.com/drive/folders/1Ok0aylKAxyXTae2B5txnQcMqH6GA0yl4?usp=sharing'
+                    }
+                ]
+            },
+            {
+                id: 'inkuiri-kolaboratif',
+                number: '08',
                 title: 'Inkuiri Kolaboratif',
                 shortTitle: 'Inkuiri Kolaboratif',
                 icon: 'fa-people-group',
@@ -742,7 +857,7 @@
             },
             {
                 id: 'teacher-experimental-training',
-                number: '08',
+                number: '09',
                 title: 'Teacher Experimental Training (TET)',
                 shortTitle: 'Program TET',
                 icon: 'fa-flask-vial',
@@ -780,7 +895,7 @@
             },
             {
                 id: 'supervisi-akademik',
-                number: '09',
+                number: '10',
                 title: 'Supervisi Akademik',
                 shortTitle: 'Supervisi Akademik',
                 icon: 'fa-clipboard-user',
@@ -839,7 +954,7 @@
             },
             {
                 id: 'manajemen-kepala-sekolah',
-                number: '10',
+                number: '11',
                 title: 'Manajemen Kepala Sekolah',
                 shortTitle: 'Manajemen Kepsek',
                 icon: 'fa-user-tie',
@@ -905,7 +1020,7 @@
             },
             {
                 id: 'kegiatan-kewirausahaan',
-                number: '11',
+                number: '12',
                 title: 'Kegiatan Kewirausahaan',
                 shortTitle: 'Kewirausahaan',
                 icon: 'fa-lightbulb',
@@ -999,7 +1114,7 @@
             },
             {
                 id: 'monitoring-dan-evaluasi',
-                number: '12',
+                number: '13',
                 title: 'Monitoring dan Evaluasi',
                 shortTitle: 'Monitoring & Evaluasi',
                 icon: 'fa-chart-pie',
@@ -1037,7 +1152,7 @@
             },
             {
                 id: 'pendampingan',
-                number: '13',
+                number: '14',
                 title: 'Pendampingan',
                 shortTitle: 'Pendampingan',
                 icon: 'fa-hands-holding-circle',
@@ -1138,7 +1253,7 @@
             },
             {
                 id: 'peningkatan-kompetensi-guru',
-                number: '14',
+                number: '15',
                 title: 'Peningkatan Kompetensi Guru',
                 shortTitle: 'Kompetensi Guru',
                 icon: 'fa-chalkboard-user',
@@ -1197,7 +1312,7 @@
             },
             {
                 id: 'pengimbasan-berbagi-praktik-baik',
-                number: '15',
+                number: '16',
                 title: 'Pengimbasan dan Berbagi Praktik Baik',
                 shortTitle: 'Pengimbasan & Praktik Baik',
                 icon: 'fa-share-nodes',
@@ -1229,6 +1344,15 @@
         let currentUser = null;
         let hasRecordedVisitInSession = false;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'sdn011-balikpapan-tengah';
+
+        /**
+         * KONFIGURASI GOOGLE APPS SCRIPT (SPREADSHEET) TERINTEGRASI PERMANEN
+         */
+        const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyC873Ysx_WSIk8MjXsJZ1mSYn1YCsUAaErjWmwT8TWx6qompvuZtj0dRaAbIJuMdNmdA/exec';
+        let customGoogleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
+        let pendingDownloadItem = null;
+        let sessionDownloaderProfile = { nama: '', asalSekolah: '' };
+        let downloadLogs = [];
 
         let visitorStats = {
             total: 0,
@@ -1765,14 +1889,14 @@
 
                                     <!-- Action Buttons -->
                                     <div class="px-5 pb-5 pt-2 flex items-center gap-2.5">
-                                        <button onclick="openPreviewModal('${escapeQuotes(item.title)}', '${item.url}', 'drive')" class="flex-1 py-2.5 px-3.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/80 dark:hover:bg-blue-900/80 text-blue-700 dark:text-blue-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                        <button onclick="openPreviewModal('${escapeQuotes(item.title)}', '${item.url}', 'drive', 'Informasi Utama Beranda')" class="flex-1 py-2.5 px-3.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/80 dark:hover:bg-blue-900/80 text-blue-700 dark:text-blue-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
                                             <i class="fa-solid fa-expand"></i>
                                             <span>Lihat Penuh</span>
                                         </button>
-                                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition" title="Buka di Tab Baru">
-                                            <span>Buka File</span>
-                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                        </a>
+                                        <button onclick="openDownloadGate('${escapeQuotes(item.title)}', '${item.url}', 'drive', 'Informasi Utama Beranda')" class="py-2.5 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition" title="Unduh atau Buka Dokumen">
+                                            <i class="fa-solid fa-download text-[10px]"></i>
+                                            <span>Unduh File</span>
+                                        </button>
                                     </div>
                                 </div>
                             `).join('')}
@@ -1937,15 +2061,21 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Bukti Fisik & Dokumentasi Digital</span>
-                                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Daftar Dokumen & Video (${menu.items.length})</h2>
+                                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">
+                                    ${menu.id === 'pendampingan' ? `Rangkaian Siklus Pendampingan (4 Siklus &bull; ${menu.items.length} Dokumen)` : `Daftar Dokumen & Video (${menu.items.length})`}
+                                </h2>
                             </div>
                         </div>
 
-                        ${menu.items.length > 0 ? `
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                ${menu.items.map((item, idx) => renderDocumentCard(item, idx + 1)).join('')}
-                            </div>
-                        ` : `
+                        ${menu.items.length > 0 ? (
+                            menu.id === 'pendampingan'
+                                ? renderPendampinganCycles(menu.items)
+                                : `
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        ${menu.items.map((item, idx) => renderDocumentCard(item, idx + 1)).join('')}
+                                    </div>
+                                `
+                        ) : `
                             <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-8 sm:p-12 text-center max-w-2xl mx-auto my-4">
                                 <div class="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl mx-auto mb-4">
                                     <i class="fa-solid fa-folder-open"></i>
@@ -2050,11 +2180,137 @@
                             <i class="fa-solid fa-eye"></i>
                             <span>Pratinjau di Sini</span>
                         </button>
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition">
-                            <span>Buka Tautan</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
+                        <button onclick="openDownloadGate('${escapeQuotes(item.title)}', '${item.url}', '${item.type}')" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition">
+                            <i class="fa-solid fa-download text-[11px]"></i>
+                            <span>Unduh / Buka</span>
+                        </button>
                     </div>
+                </div>
+            `;
+        }
+
+        // Render Khusus Menu Pendampingan: Satu Kolom Rapi untuk Setiap Siklus (Siklus 1 - Siklus 4)
+        function renderPendampinganCycles(items) {
+            const cyclesConfig = [
+                {
+                    cycleNumber: 1,
+                    title: 'Siklus 1',
+                    subtitle: 'Pendampingan Tahap Pertama',
+                    headerGradient: 'from-blue-600 to-indigo-700',
+                    badgeBg: 'bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+                    accentBorder: 'border-blue-200/80 dark:border-blue-900/60'
+                },
+                {
+                    cycleNumber: 2,
+                    title: 'Siklus 2',
+                    subtitle: 'Pendampingan Tahap Kedua',
+                    headerGradient: 'from-indigo-600 to-purple-700',
+                    badgeBg: 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800',
+                    accentBorder: 'border-indigo-200/80 dark:border-indigo-900/60'
+                },
+                {
+                    cycleNumber: 3,
+                    title: 'Siklus 3',
+                    subtitle: 'Pendampingan Tahap Ketiga',
+                    headerGradient: 'from-purple-600 to-fuchsia-700',
+                    badgeBg: 'bg-purple-50 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800',
+                    accentBorder: 'border-purple-200/80 dark:border-purple-900/60'
+                },
+                {
+                    cycleNumber: 4,
+                    title: 'Siklus 4',
+                    subtitle: 'Pendampingan Tahap Keempat',
+                    headerGradient: 'from-emerald-600 to-teal-700',
+                    badgeBg: 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+                    accentBorder: 'border-emerald-200/80 dark:border-emerald-900/60'
+                }
+            ];
+
+            return `
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-start">
+                    ${cyclesConfig.map(cycle => {
+                        const cycleItems = items.filter(item =>
+                            item.title.toLowerCase().includes(`siklus ${cycle.cycleNumber}`)
+                        );
+
+                        return `
+                            <div class="bg-white dark:bg-slate-900 rounded-3xl border ${cycle.accentBorder} shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+                                <!-- Header Kolom Siklus -->
+                                <div class="bg-gradient-to-r ${cycle.headerGradient} p-5 text-white relative overflow-hidden">
+                                    <div class="absolute -right-3 -bottom-3 opacity-15 pointer-events-none">
+                                        <i class="fa-solid fa-arrows-spin text-6xl"></i>
+                                    </div>
+                                    <div class="relative z-10 flex items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider">
+                                            Tahap 0${cycle.cycleNumber}
+                                        </span>
+                                        <span class="text-[11px] font-semibold text-white/90">
+                                            <i class="fa-solid fa-layer-group mr-1"></i>${cycleItems.length} Dokumen
+                                        </span>
+                                    </div>
+                                    <h3 class="font-display font-extrabold text-xl mt-2 tracking-tight">${cycle.title}</h3>
+                                    <p class="text-xs text-white/80 mt-0.5">${cycle.subtitle}</p>
+                                </div>
+
+                                <!-- Isi Kolom: Daftar Dokumen dalam 1 Kolom Vertikal Rapi -->
+                                <div class="p-4 space-y-4 flex-1 bg-slate-50/60 dark:bg-slate-900/50">
+                                    ${cycleItems.map((item, idx) => {
+                                        const badgeInfo = getDocBadgeInfo(item.type);
+                                        const youtubeId = extractYouTubeId(item.url);
+
+                                        return `
+                                            <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs hover:border-blue-400 dark:hover:border-blue-500 transition flex flex-col justify-between gap-3.5">
+                                                <div class="space-y-2.5">
+                                                    <div class="flex items-start justify-between gap-2">
+                                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ${badgeInfo.pillClass}">
+                                                            <i class="${badgeInfo.icon}"></i>
+                                                            <span>${item.type === 'video' ? 'Video Kegiatan' : (idx === 1 ? 'Catatan Pelaksanaan' : 'Rencana Tindak Lanjut')}</span>
+                                                        </span>
+                                                        <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 text-[10px] font-bold flex items-center justify-center shrink-0">
+                                                            ${cycle.cycleNumber}.${idx + 1}
+                                                        </span>
+                                                    </div>
+
+                                                    <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white leading-snug">
+                                                        ${item.title}
+                                                    </h4>
+
+                                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                                                        ${item.subtitle}
+                                                    </p>
+
+                                                    ${youtubeId ? `
+                                                        <div onclick="openPreviewModal('${escapeQuotes(item.title)}', '${item.url}', '${item.type}')" class="relative rounded-xl overflow-hidden bg-slate-900 aspect-video cursor-pointer group border border-slate-200 dark:border-slate-700 mt-2">
+                                                            <img src="https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg" alt="${escapeQuotes(item.title)}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x340/1e293b/ffffff?text=Video+YouTube'">
+                                                            <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/10 transition flex items-center justify-center">
+                                                                <div class="w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                                                    <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                                                                </div>
+                                                            </div>
+                                                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/80 text-white text-[10px] font-semibold">
+                                                                <i class="fa-brands fa-youtube text-rose-500 mr-1"></i>Putar
+                                                            </span>
+                                                        </div>
+                                                    ` : ''}
+                                                </div>
+
+                                                <div class="pt-2.5 border-t border-slate-100 dark:border-slate-700/70 grid grid-cols-2 gap-2">
+                                                    <button onclick="openPreviewModal('${escapeQuotes(item.title)}', '${item.url}', '${item.type}', '14. Pendampingan (${cycle.title})')" class="py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/80 dark:hover:bg-blue-900/80 text-blue-700 dark:text-blue-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                                                        <i class="fa-solid fa-eye"></i>
+                                                        <span>Pratinjau</span>
+                                                    </button>
+                                                    <button onclick="openDownloadGate('${escapeQuotes(item.title)}', '${item.url}', '${item.type}', '14. Pendampingan (${cycle.title})')" class="py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition">
+                                                        <i class="fa-solid fa-download text-[10px]"></i>
+                                                        <span>Unduh</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
                 </div>
             `;
         }
@@ -2142,19 +2398,202 @@
             return (str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         }
 
+        // Konversi URL Google Docs / Slides / Drive ke Direct Download URL jika memungkinkan
+        function getDirectDownloadUrl(url, type) {
+            if (!url) return '';
+
+            // Google Docs -> Unduh sebagai PDF
+            const docsMatch = url.match(/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/);
+            if (docsMatch) {
+                return `https://docs.google.com/document/d/${docsMatch[1]}/export?format=pdf`;
+            }
+
+            // Google Slides -> Unduh sebagai PDF
+            const slidesMatch = url.match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+            if (slidesMatch) {
+                return `https://docs.google.com/presentation/d/${slidesMatch[1]}/export/pdf`;
+            }
+
+            // Google Drive File -> Direct Download
+            const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveFileMatch) {
+                return `https://drive.google.com/uc?export=download&id=${driveFileMatch[1]}`;
+            }
+
+            return url;
+        }
+
+        //apatkan Nama Menu Aktif
+        function getCurrentMenuLabel(customMenuLabel) {
+            if (customMenuLabel) return customMenuLabel;
+            if (currentView === 'beranda') return 'Beranda Utama';
+            const found = menusData.find(m => m.id === currentView);
+            return found ? `${found.number}. ${found.title}` : 'Portofolio Sekolah Model';
+        }
+
+        // Buka Modal Form Identitas Sebelum Mengunduh / Membuka Dokumen
+        function openDownloadGate(title, url, type, customMenuLabel = '') {
+            const menuLabel = getCurrentMenuLabel(customMenuLabel);
+            const badgeInfo = getDocBadgeInfo(type);
+
+            pendingDownloadItem = {
+                title,
+                url,
+                type: type || 'document',
+                typeLabel: badgeInfo.label,
+                menu: menuLabel
+            };
+
+            document.getElementById('downloadDocTitle').textContent = title;
+            document.getElementById('downloadDocMenu').textContent = menuLabel;
+            document.getElementById('downloadDocIcon').className = badgeInfo.icon;
+            document.getElementById('downloadFormError').classList.add('hidden');
+
+            // Isi otomatis jika pengunjung sudah pernah mengisi di sesi yang sama
+            const nameInput = document.getElementById('downloaderName');
+            const schoolInput = document.getElementById('downloaderSchool');
+            if (sessionDownloaderProfile.nama && !nameInput.value) {
+                nameInput.value = sessionDownloaderProfile.nama;
+            }
+            if (sessionDownloaderProfile.asalSekolah && !schoolInput.value) {
+                schoolInput.value = sessionDownloaderProfile.asalSekolah;
+            }
+
+            document.getElementById('downloadGateModal').classList.remove('hidden');
+            setTimeout(() => {
+                if (!nameInput.value) {
+                    nameInput.focus();
+                } else if (!schoolInput.value) {
+                    schoolInput.focus();
+                }
+            }, 100);
+        }
+
+        function closeDownloadGateModal() {
+            document.getElementById('downloadGateModal').classList.add('hidden');
+        }
+
+        // Kirim Data ke Google Spreadsheet (Google Apps Script) & Proses Unduhan
+        async function sendDataToGoogleSheet(payload) {
+            const activeUrl = (customGoogleScriptUrl || '').trim();
+            if (!activeUrl || activeUrl.includes('Placeholder')) {
+                return { sent: false, reason: 'not_configured' };
+            }
+
+            try {
+                await fetch(activeUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                return { sent: true };
+            } catch (err) {
+                console.warn('Gagal mengirim ke Google Apps Script:', err);
+                return { sent: false, reason: 'network_error' };
+            }
+        }
+
+        async function submitDownloadGateForm(event) {
+            event.preventDefault();
+            if (!pendingDownloadItem) return;
+
+            const nameEl = document.getElementById('downloaderName');
+            const schoolEl = document.getElementById('downloaderSchool');
+            const actionModeEl = document.getElementById('downloadActionMode');
+            const errorEl = document.getElementById('downloadFormError');
+
+            const nama = nameEl.value.trim();
+            const asalSekolah = schoolEl.value.trim();
+            const actionMode = actionModeEl.value;
+
+            if (!nama || !asalSekolah) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            // Simpan di memori sesi agar tidak perlu mengetik ulang dari nol
+            sessionDownloaderProfile = { nama, asalSekolah };
+
+            // Tampilkan status loading pada tombol
+            const submitBtn = document.getElementById('submitDownloadBtn');
+            const submitIcon = document.getElementById('submitDownloadIcon');
+            const submitText = document.getElementById('submitDownloadText');
+            submitBtn.disabled = true;
+            submitIcon.className = 'fa-solid fa-circle-notch fa-spin';
+            submitText.textContent = 'Mencatat ke Spreadsheet...';
+
+            const timestampStr = new Date().toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const payload = {
+                waktu: timestampStr,
+                nama: nama,
+                asalSekolah: asalSekolah,
+                judulDokumen: pendingDownloadItem.title,
+                menu: pendingDownloadItem.menu,
+                jenisDokumen: pendingDownloadItem.typeLabel,
+                urlDokumen: pendingDownloadItem.url
+            };
+
+            // 1. Kirim ke Google Spreadsheet melalui Google Apps Script Web App
+            await sendDataToGoogleSheet(payload);
+
+            // 2. Buka / Unduh Dokumen
+            const targetUrl = actionMode === 'direct'
+                ? getDirectDownloadUrl(pendingDownloadItem.url, pendingDownloadItem.type)
+                : pendingDownloadItem.url;
+
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+
+            // Kembalikan tampilan tombol & tutup modal
+            submitBtn.disabled = false;
+            submitIcon.className = 'fa-solid fa-cloud-arrow-down';
+            submitText.textContent = 'Kirim Data & Unduh Dokumen';
+            closeDownloadGateModal();
+            showToast(`Terima kasih ${nama}! Dokumen sedang diunduh.`);
+        }
+
+        // Trigger Unduh dari dalam Modal Pratinjau
+        function triggerDownloadFromPreview() {
+            if (!pendingDownloadItem) return;
+            openDownloadGate(
+                pendingDownloadItem.title,
+                pendingDownloadItem.url,
+                pendingDownloadItem.type,
+                pendingDownloadItem.menu
+            );
+        }
+
         // Modal Pratinjau Dokumen / Video
-        function openPreviewModal(title, url, type) {
+        function openPreviewModal(title, url, type, customMenuLabel = '') {
             const modal = document.getElementById('previewModal');
             const titleEl = document.getElementById('previewModalTitle');
             const badgeEl = document.getElementById('previewModalBadge');
             const iframeEl = document.getElementById('previewIframe');
-            const externalEl = document.getElementById('previewExternalLink');
             const loadingEl = document.getElementById('previewLoading');
 
             const badgeInfo = getDocBadgeInfo(type);
+            const menuLabel = getCurrentMenuLabel(customMenuLabel);
+
+            pendingDownloadItem = {
+                title,
+                url,
+                type: type || 'document',
+                typeLabel: badgeInfo.label,
+                menu: menuLabel
+            };
+
             titleEl.textContent = title;
             badgeEl.textContent = badgeInfo.label;
-            externalEl.href = url;
 
             loadingEl.classList.remove('hidden');
             iframeEl.src = getEmbedUrl(url);
@@ -2247,6 +2686,10 @@
         window.filterSidebarMenus = filterSidebarMenus;
         window.openPreviewModal = openPreviewModal;
         window.closePreviewModal = closePreviewModal;
+        window.openDownloadGate = openDownloadGate;
+        window.closeDownloadGateModal = closeDownloadGateModal;
+        window.submitDownloadGateForm = submitDownloadGateForm;
+        window.triggerDownloadFromPreview = triggerDownloadFromPreview;
         window.openVisitorModal = openVisitorModal;
         window.closeVisitorModal = closeVisitorModal;
         window.refreshVisitorStats = refreshVisitorStats;
