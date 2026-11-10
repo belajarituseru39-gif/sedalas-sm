@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Sekolah Model - SDN 011 Balikpapan Tengah</title>
+    <title>Sedalas Sekolah Model - SDN 011 Balikpapan Tengah</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -458,6 +458,56 @@
                 url: 'https://drive.google.com/file/d/1f9_hOuRNaySEyy_QjK0QVewu3xF_LkxG/view?usp=drive_link',
                 icon: 'fa-file-signature',
                 accent: 'amber'
+            }
+        ];
+
+        /**
+         * DATA SITUS WEB & APLIKASI INOVASI SEDALAS (HALAMAN BERANDA)
+         */
+        const HOMEPAGE_SEDALAS_APPS = [
+            {
+                id: 'app-bus-aman',
+                title: 'BUS AMAN Sedalas',
+                badge: 'Budaya Sekolah Aman & Nyaman',
+                description: 'Portal layanan dan informasi Budaya Sekolah Aman dan Nyaman (BUS AMAN) SDN 011 Balikpapan Tengah untuk mewujudkan lingkungan belajar yang ramah anak dan inklusif.',
+                url: 'https://s.id/bus-aman-sedalas',
+                icon: 'fa-shield-heart',
+                gradient: 'from-rose-600 to-orange-500',
+                lightBg: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400',
+                pillClass: 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300'
+            },
+            {
+                id: 'app-7-kaih',
+                title: 'Manuntung 7 KAIH Sedalas',
+                badge: 'Penguatan Karakter Murid',
+                description: 'Situs implementasi program Manuntung 7 Kebiasaan Anak Indonesia Hebat (7 KAIH) di SDN 011 Balikpapan Tengah dalam membangun pembiasaan karakter positif peserta didik.',
+                url: 'https://sites.google.com/guru.sd.belajar.id/sedalas-7-kaih/beranda',
+                icon: 'fa-children',
+                gradient: 'from-emerald-600 to-teal-500',
+                lightBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400',
+                pillClass: 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300'
+            },
+            {
+                id: 'app-espmi',
+                title: 'Aplikasi E-SPMI Sedalas',
+                badge: 'Sistem Penjaminan Mutu Internal',
+                description: 'Aplikasi digital Sistem Penjaminan Mutu Internal (E-SPMI) SDN 011 Balikpapan Tengah untuk pemetaan, pemantauan, dan evaluasi mutu satuan pendidikan secara terpadu.',
+                url: 'https://sites.google.com/guru.sd.belajar.id/e-spmi/aplikasi-spmi',
+                icon: 'fa-chart-line',
+                gradient: 'from-blue-600 to-indigo-600',
+                lightBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400',
+                pillClass: 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300'
+            },
+            {
+                id: 'app-sedalas-smart',
+                title: 'Aplikasi Sedalas SMART',
+                badge: 'Inkuiri Kolaboratif & TET',
+                description: 'Platform digital pelaksanaan Inkuiri Kolaboratif (IK) dan Teacher Experimental Training (TET) bagi komunitas belajar pendidik SDN 011 Balikpapan Tengah.',
+                url: 'https://sites.google.com/guru.sd.belajar.id/sedalas-smart/ik-tet',
+                icon: 'fa-microchip',
+                gradient: 'from-purple-600 to-fuchsia-600',
+                lightBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400',
+                pillClass: 'bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300'
             }
         ];
 
@@ -1897,6 +1947,62 @@
                                             <i class="fa-solid fa-download text-[10px]"></i>
                                             <span>Unduh File</span>
                                         </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- Ekosistem Situs Web & Aplikasi Digital SEDALAS -->
+                    <section class="bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/30 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+                                    <i class="fa-solid fa-globe"></i>
+                                    <span>Inovasi Digital Satuan Pendidikan</span>
+                                </div>
+                                <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                                    Ekosistem Situs Web & Aplikasi "SEDALAS"
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                    Layanan portal dan aplikasi digital unggulan penunjang implementasi Sekolah Model SDN 011 Balikpapan Tengah
+                                </p>
+                            </div>
+                            <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Klik untuk mengakses portal
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            ${HOMEPAGE_SEDALAS_APPS.map(app => `
+                                <div class="group relative bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${app.gradient}"></div>
+                                    <div>
+                                        <div class="flex items-start justify-between gap-4 mb-4">
+                                            <div class="w-13 h-13 p-3.5 rounded-2xl ${app.lightBg} flex items-center justify-center text-xl shadow-2xs group-hover:scale-110 transition-transform duration-300 shrink-0">
+                                                <i class="fa-solid ${app.icon}"></i>
+                                            </div>
+                                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${app.pillClass}">
+                                                ${app.badge}
+                                            </span>
+                                        </div>
+
+                                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                                            ${app.title}
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                            ${app.description}
+                                        </p>
+                                    </div>
+
+                                    <div class="pt-4 mt-5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                                        <span class="text-[11px] text-slate-400 dark:text-slate-500 truncate max-w-[200px] sm:max-w-[260px]">
+                                            <i class="fa-solid fa-link mr-1"></i>${app.url.replace(/^https?:\/\//, '')}
+                                        </span>
+                                        <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r ${app.gradient} hover:opacity-95 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition shrink-0">
+                                            <span>Buka Situs</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
                                     </div>
                                 </div>
                             `).join('')}
