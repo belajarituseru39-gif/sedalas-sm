@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sedalas Sekolah Model - SDN 011 Balikpapan Tengah</title>
+    <title>SEDALAS Sekolah Model - SDN 011 Balikpapan Tengah</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -399,6 +399,7 @@
                     <span class="text-slate-500">Waktu Akses Terakhir</span>
                     <span id="sessionTimestamp" class="font-semibold text-blue-600 dark:text-blue-400">Baru saja</span>
                 </div>
+            </div>
             <div class="mt-5 flex items-center gap-2.5">
                 <button onclick="refreshVisitorStats()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
                     <i id="refreshVisitorIcon" class="fa-solid fa-arrows-rotate"></i>
@@ -508,6 +509,17 @@
                 gradient: 'from-purple-600 to-fuchsia-600',
                 lightBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400',
                 pillClass: 'bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300'
+            },
+            {
+                id: 'app-ssd-sedalas',
+                title: 'Sahabat Sekolah Dasar',
+                badge: 'Program Sahabat Sekolah Dasar',
+                description: 'Portal informasi, kegiatan, dan inovasi Sahabat Sekolah Dasar (SSD) SDN 011 Balikpapan Tengah dalam menumbuhkan kepemimpinan murid serta budaya sekolah positif.',
+                url: 'https://s.id/ssd-sedalas',
+                icon: 'fa-handshake-angle',
+                gradient: 'from-amber-500 to-orange-500',
+                lightBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400',
+                pillClass: 'bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300'
             }
         ];
 
@@ -2065,10 +2077,10 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                             ${menusData.map(menu => `
-                                <div onclick="navigateTo('${menu.id}')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                                <div onclick="navigateTo('${menu.id}')" class="group cursor-pointer relative bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
                                     <div>
                                         <div class="flex items-center justify-between gap-3 mb-4">
-                                                <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
+                                            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
                                                 <i class="fa-solid ${menu.icon}"></i>
                                             </div>
                                             <div class="flex items-center gap-2">
