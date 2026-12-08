@@ -230,7 +230,7 @@
 
     <!-- MODAL 1: LIVE PREVIEW (DOKUMEN GOOGLE DRIVE / SLIDES / DOCS / YOUTUBE) -->
     <div id="previewModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-5xl w-full h-[86vh] flex flex-col shadow-2xl overflow-hidden animate-fadeIn">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-5xl w-full h-[86vh] flex flex-col shadow-2xl overflow-hidden page-fade">
             <!-- Modal Header -->
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/50">
                 <div class="flex items-center gap-3 min-w-0">
@@ -524,7 +524,7 @@
         ];
 
         /**
-         * DATA MASTER: 14 MENU SEKOLAH MODEL SDN 011 BALIKPAPAN TENGAH
+         * DATA MASTER: 16 MENU SEKOLAH MODEL SDN 011 BALIKPAPAN TENGAH
          * Setiap menu memiliki penjelasan 1 paragraf sesuai konsep Sekolah Model
          * serta daftar dokumen/tautan resmi.
          */
@@ -1380,11 +1380,11 @@
                 icon: 'fa-share-nodes',
                 color: 'teal',
                 category: 'Penjaminan Mutu & Keberlanjutan',
-                description: 'Pengimbasan dan Berbagi Praktik Baik merupakan wujud nyata peran strategis SDN 011 Balikpapan Tengah sebagai Sekolah Model dalam menginspirasi dan memperluas dampak transformasi pendidikan ke satuan pendidikan lain serta komunitas pendidik di sekitarnya. Melalui kegiatan diseminasi inovasi, fasilitasi penyusunan perencanaan pembelajaran mendalam berbasis digital di Kelompok Kerja Guru (KKG) Balikpapan Tengah, serta kolaborasi antarsekolah, SDN 011 Balikpapan Tengah berkontribusi aktif dalam membangun ekosistem pendidikan daerah yang maju dan berkelanjutan.',
+                description: 'Pengimbasan dan Berbagi Praktik Baik merupakan wujud nyata peran strategis SDN 011 Balikpapan Tengah sebagai Sekolah Model dalam menginspirasi dan memperluas dampak transformasi pendidikan ke satuan pendidikan lain serta komunitas pendidik di sekitarnya. Melalui kegiatan diseminasi inovasi, fasilitasi penyusunan perencanaan pembelajaran mendalam berbasis digital di Kelompok Kerja Guru (KKG) Balikpapan Tengah, partisipasi dalam Parade Webinar Etam Kayuh Bebaya, serta berbagi praktik baik pembelajaran mendalam berbasis siklus TET, SDN 011 Balikpapan Tengah berkontribusi aktif dalam membangun ekosistem pendidikan daerah yang maju dan berkelanjutan.',
                 highlights: [
-                    'Diseminasi & Berbagi Praktik Baik Implementasi Sekolah Model Lintas Satuan Pendidikan',
+                    'Diseminasi & Berbagi Praktik Baik Implementasi Sekolah Model Lintas Satuan Pendidikan & Webinar Daerah',
                     'Pengimbasan Penyusunan Perencanaan Pembelajaran Mendalam Berbasis Digital di KKG Balikpapan Tengah',
-                    'Penguatan Jejaring Kolaborasi Komunitas Pendidik untuk Pemerataan Mutu Pendidikan'
+                    'Berbagi Praktik Baik Inkuiri Kolaboratif dan Implementasi Pembelajaran Mendalam dengan Siklus TET'
                 ],
                 items: [
                     {
@@ -1393,6 +1393,20 @@
                         subtitle: 'Dokumentasi Video Pengimbasan dan Berbagi Praktik Baik di KKG Balikpapan Tengah',
                         type: 'video',
                         url: 'https://youtu.be/G7774n23JNs?si=PNE3Pjp80bJ5N4G9'
+                    },
+                    {
+                        id: 'pbp-2',
+                        title: 'Parade Webinar Etam Kayuh Bebaya Partisipasi Etam: Inkuiri Kolaboratif Berbasis Kelompok Kerja (Sesi 1)',
+                        subtitle: 'Topik: “Inovasi Pembelajaran Matematika dan IPA di SD yang Bermakna melalui Inkuiri Kolaboratif” • Senin, 16 November 2026',
+                        type: 'video',
+                        url: 'https://www.youtube.com/live/zBHwygjRQJM?si=en9Uq_wWuApqDOAj'
+                    },
+                    {
+                        id: 'pbp-3',
+                        title: 'Berbagi Praktik Baik Implementasi Pembelajaran Mendalam dengan Siklus TET',
+                        subtitle: 'Topik: “Petualangan Liga Pahlawan: Implementasi Bilangan Cacah hingga 100.000”',
+                        type: 'video',
+                        url: 'https://youtu.be/juDMbnCHBxI?si=1k0YO4rbnzuwiBOy'
                     }
                 ]
             }
@@ -1414,7 +1428,6 @@
         let customGoogleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
         let pendingDownloadItem = null;
         let sessionDownloaderProfile = { nama: '', asalSekolah: '' };
-        let downloadLogs = [];
 
         let visitorStats = {
             total: 0,
@@ -1519,7 +1532,6 @@
                 hitExternalCounterAPI(`bulanan-${monthKey}`, shouldIncrement)
             ]);
 
-            // Jika sedang mode baca (shouldIncrement = false) dan key belum pernah dibuat, baca nilai terakhir yang ada
             const rawToday = todayRes ?? (visitorStats.today || 1);
             const rawWeek = Math.max(weekRes ?? rawToday, rawToday);
             const rawMonth = Math.max(monthRes ?? rawWeek, rawWeek);
@@ -1546,7 +1558,6 @@
             const todayKey = getDateKey(now);
             const currentMonthPrefix = todayKey.slice(0, 7); // YYYY-MM
 
-            // 7 hari terakhir
             const last7DaysKeys = [];
             for (let i = 0; i < 7; i++) {
                 const d = new Date(now);
@@ -1588,7 +1599,6 @@
                     auth = getAuth(app);
                     db = getFirestore(app);
 
-                    // RULE 3: Auth Before Queries
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
                     } else {
@@ -1600,10 +1610,8 @@
 
                     visitorStats.userId = currentUser.uid;
 
-                    // Referensi dokumen counter pengunjung riil (RULE 1: Strict Path)
                     const statsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'visitor_stats', 'real_counter');
 
-                    // Catat kunjungan riil saat sesi dibuka
                     if (!hasRecordedVisitInSession) {
                         hasRecordedVisitInSession = true;
                         const snap = await getDoc(statsDocRef);
@@ -1634,7 +1642,6 @@
                         });
                     }
 
-                    // Dengarkan perubahan jumlah pengunjung secara real-time
                     onSnapshot(
                         statsDocRef,
                         (docSnap) => {
@@ -1661,7 +1668,6 @@
                         }
                     );
                 } else {
-                    // Saat di-deploy ke GitHub Pages atau Google Sites, gunakan Cloud Counter API Publik
                     if (!hasRecordedVisitInSession) {
                         hasRecordedVisitInSession = true;
                         await syncExternalCloudVisitors(true);
@@ -1669,7 +1675,6 @@
                         await syncExternalCloudVisitors(false);
                     }
 
-                    // Sinkronisasi berkala setiap 30 detik agar tetap real-time jika ada pengunjung lain masuk
                     setInterval(() => {
                         syncExternalCloudVisitors(false);
                     }, 30000);
@@ -1710,7 +1715,6 @@
             const modalWeekEl = document.getElementById('modalWeekVisitors');
             const modalMonthEl = document.getElementById('modalMonthVisitors');
             const sessionTimeEl = document.getElementById('sessionTimestamp');
-            const modalUserIdEl = document.getElementById('modalVisitorUserId');
 
             if (sidebarTotalEl) sidebarTotalEl.textContent = formattedTotal;
             if (sidebarTodayEl) sidebarTodayEl.textContent = '+' + formattedToday;
@@ -1721,9 +1725,7 @@
             if (modalWeekEl) modalWeekEl.textContent = `${formattedWeek} Kunjungan`;
             if (modalMonthEl) modalMonthEl.textContent = `${formattedMonth} Kunjungan`;
             if (sessionTimeEl) sessionTimeEl.textContent = visitorStats.lastVisit;
-            if (modalUserIdEl) modalUserIdEl.textContent = visitorStats.userId;
 
-            // Perbarui juga angka di Hero Beranda jika sedang berada di halaman Beranda
             const heroTotalEl = document.getElementById('heroTotalVisitors');
             const heroTodayEl = document.getElementById('heroTodayVisitors');
             if (heroTotalEl) heroTotalEl.textContent = formattedTotal;
@@ -1733,6 +1735,7 @@
         // Render Navigasi Sidebar
         function renderSidebar(filterText = '') {
             const container = document.getElementById('sidebarNavContainer');
+            if (!container) return;
             const query = filterText.trim().toLowerCase();
 
             let html = `
@@ -1805,10 +1808,12 @@
         // Navigasi Antar Halaman
         function navigateTo(viewId) {
             currentView = viewId;
-            renderSidebar(document.getElementById('menuSearchInput').value);
+            const searchInput = document.getElementById('menuSearchInput');
+            renderSidebar(searchInput ? searchInput.value : '');
 
             const mainEl = document.getElementById('mainContent');
             const breadcrumbEl = document.getElementById('topBreadcrumbCurrent');
+            if (!mainEl || !breadcrumbEl) return;
 
             if (viewId === 'beranda') {
                 breadcrumbEl.textContent = 'Beranda Portofolio';
@@ -1821,7 +1826,6 @@
                 }
             }
 
-            // Close sidebar automatically on mobile screens after selecting a menu
             if (window.innerWidth < 1024 && isSidebarOpen) {
                 setSidebarState(false);
             }
@@ -2065,7 +2069,7 @@
                         </div>
                     </section>
 
-                    <!-- Daftar Lengkap 14 Menu Sekolah Model -->
+                    <!-- Daftar Lengkap 16 Menu Sekolah Model -->
                     <section class="space-y-5">
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                             <div>
@@ -2490,13 +2494,11 @@
                 return `https://www.youtube.com/embed/${ytId}?autoplay=1`;
             }
 
-            // Google Drive Folder conversion to embeddedfolderview
             const folderMatch = url.match(/drive\.google\.com\/drive\/folders\/([a-zA-Z0-9_-]+)/);
             if (folderMatch) {
                 return `https://drive.google.com/embeddedfolderview?id=${folderMatch[1]}#list`;
             }
 
-            // Google Docs / Slides / Drive / File conversion to /preview
             if (url.includes('docs.google.com') || url.includes('drive.google.com')) {
                 return url.replace(/\/edit.*$/, '/preview').replace(/\/view.*$/, '/preview');
             }
@@ -2507,6 +2509,8 @@
             if (!url) return null;
             const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/);
             if (shortsMatch) return shortsMatch[1];
+            const liveMatch = url.match(/youtube\.com\/live\/([a-zA-Z0-9_-]+)/);
+            if (liveMatch) return liveMatch[1];
             const regMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
             if (regMatch) return regMatch[1];
             return null;
@@ -2520,19 +2524,16 @@
         function getDirectDownloadUrl(url, type) {
             if (!url) return '';
 
-            // Google Docs -> Unduh sebagai PDF
             const docsMatch = url.match(/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/);
             if (docsMatch) {
                 return `https://docs.google.com/document/d/${docsMatch[1]}/export?format=pdf`;
             }
 
-            // Google Slides -> Unduh sebagai PDF
             const slidesMatch = url.match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
             if (slidesMatch) {
                 return `https://docs.google.com/presentation/d/${slidesMatch[1]}/export/pdf`;
             }
 
-            // Google Drive File -> Direct Download
             const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
             if (driveFileMatch) {
                 return `https://drive.google.com/uc?export=download&id=${driveFileMatch[1]}`;
@@ -2541,7 +2542,7 @@
             return url;
         }
 
-        //apatkan Nama Menu Aktif
+        // Dapatkan Nama Menu Aktif
         function getCurrentMenuLabel(customMenuLabel) {
             if (customMenuLabel) return customMenuLabel;
             if (currentView === 'beranda') return 'Beranda Utama';
@@ -2567,7 +2568,6 @@
             document.getElementById('downloadDocIcon').className = badgeInfo.icon;
             document.getElementById('downloadFormError').classList.add('hidden');
 
-            // Isi otomatis jika pengunjung sudah pernah mengisi di sesi yang sama
             const nameInput = document.getElementById('downloaderName');
             const schoolInput = document.getElementById('downloaderSchool');
             if (sessionDownloaderProfile.nama && !nameInput.value) {
@@ -2633,10 +2633,8 @@
             }
             errorEl.classList.add('hidden');
 
-            // Simpan di memori sesi agar tidak perlu mengetik ulang dari nol
             sessionDownloaderProfile = { nama, asalSekolah };
 
-            // Tampilkan status loading pada tombol
             const submitBtn = document.getElementById('submitDownloadBtn');
             const submitIcon = document.getElementById('submitDownloadIcon');
             const submitText = document.getElementById('submitDownloadText');
@@ -2662,17 +2660,14 @@
                 urlDokumen: pendingDownloadItem.url
             };
 
-            // 1. Kirim ke Google Spreadsheet melalui Google Apps Script Web App
             await sendDataToGoogleSheet(payload);
 
-            // 2. Buka / Unduh Dokumen
             const targetUrl = actionMode === 'direct'
                 ? getDirectDownloadUrl(pendingDownloadItem.url, pendingDownloadItem.type)
                 : pendingDownloadItem.url;
 
             window.open(targetUrl, '_blank', 'noopener,noreferrer');
 
-            // Kembalikan tampilan tombol & tutup modal
             submitBtn.disabled = false;
             submitIcon.className = 'fa-solid fa-cloud-arrow-down';
             submitText.textContent = 'Kirim Data & Unduh Dokumen';
@@ -2815,12 +2810,18 @@
         window.toggleMobileSidebar = toggleSidebar;
         window.toggleTheme = toggleTheme;
 
-        // Start App on Load
-        window.addEventListener('DOMContentLoaded', () => {
+        // Jalankan aplikasi segera setelah DOM siap (mendukung pemuatan modul asinkron)
+        function bootstrapApp() {
             setSidebarState(window.innerWidth >= 1024);
             navigateTo('beranda');
             initRealTimeSystem();
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapApp);
+        } else {
+            bootstrapApp();
+        }
     </script>
 </body>
 </html>
